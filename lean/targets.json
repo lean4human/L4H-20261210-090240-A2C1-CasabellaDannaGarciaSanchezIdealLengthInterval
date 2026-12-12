@@ -24,6 +24,30 @@
           "value": "判定同一个归一化理想分解成不可约理想时，可取的项数之间是否可能出现缺口。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list sums to the unit ideal and has length zero. Lists allow repeated summands. Equal endpoints are permitted by the weak inequalities.",
+        "correspondence": {
+          "conclusion": "Every nonnegative integer between two attained factorization lengths is attained as a length of a factorization of the same ideal.",
+          "correspondence": "Submonoid membership and the finite complement express the semigroup condition. A list of irreducibles witnesses length membership, and the two weak inequalities express the interval test.",
+          "definitions": "Sections Two and Three define numerical semigroups, Minkowski sum, and normalized ideals. Lemma 5.4 specifies irreducibility, and the text after Proposition 5.6 defines factorizations and their lengths.",
+          "hypotheses": "The additive submonoid of the nonnegative integers has finite complement. The input ideal contains zero and is stable under addition by the semigroup.",
+          "reviewer": "site-review-MLpjwvM-nejJKXOODon954PvOZ47fgxCVuSgxHCx5X4",
+          "scope": "The last sentence of Question 6.4 explicitly asks for interval closure. The two preceding questions ask about counting factorizations and the general description of possible lengths.",
+          "source_statement": "The last sentence of Question 6.4 on page nineteen asks whether the lengths of irreducible factorizations of a normalized ideal form an interval."
+        },
+        "dependencies": "The target uses Mathlib additive submonoids, finite set complements, natural numbers, lists, and pointwise set addition. The upstream refutation is cited as a separate solution.",
+        "domains": "The semigroup lies in the nonnegative integers. Ideals are subsets of that same domain, and all three length variables range over nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "6c779e68e6b66b8a53c8b78791b2769edce4283018a84a3bafca2b67c20326ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a16ea453e6bfd59d61135af1af308325e1c53adc34ed9f10dbc070723f484f7"
+        },
+        "nonvacuity": "Every semigroup supplies its unit ideal. The cited counterexample supplies a normalized ideal with two different attained lengths and a missing interior length.",
+        "preparer": "site-publication-7242d5921fbd1f57075dcc2e235f1a3b7989d78d",
+        "reviewer": "site-review-MLpjwvM-nejJKXOODon954PvOZ47fgxCVuSgxHCx5X4",
+        "source_sha256": "2610b1c1d60b27b5d936fedf4909c83e19b658c7210a72d9db504c3d70b38138",
+        "target_digest": "9f52aaf22b3dafb06c98ccc965417354a8ae8040fd05d172a60727a240401c56"
+      },
       "source": {
         "authors": [
           "Laura Casabella",
@@ -36,7 +60,7 @@
         "revision": "7242d5921fbd1f57075dcc2e235f1a3b7989d78d",
         "sha256": "2610b1c1d60b27b5d936fedf4909c83e19b658c7210a72d9db504c3d70b38138"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f52aaf22b3dafb06c98ccc965417354a8ae8040fd05d172a60727a240401c56"
     }
   }
