@@ -32,9 +32,9 @@
         ],
         "locator": "§6, Question 6.4, final sentence, printed and PDF p. 19, “Is this set of lengths an interval?”",
         "path": "README.md",
-        "prior_credit": "Casabella, D’Anna, and García-Sánchez pose the interval question in their paper. The fixed TrureTuring declaration result refutes its universal assertion by exhibiting a normalized ideal whose set of lengths is $\\{2,4\\}$.",
-        "revision": "0c366cc3b3661c9092187fbe17fa6a12b47226d7",
-        "sha256": "df90ed6309d169c758e8a43dcd4e78a384f64508c875ff4e681cdfd815fd1ee4"
+        "prior_credit": "Casabella, D’Anna, and García-Sánchez posed the interval question in their paper. The fixed Trureturing refutation gives a normalized ideal whose only factorization lengths are two and four.",
+        "revision": "7242d5921fbd1f57075dcc2e235f1a3b7989d78d",
+        "sha256": "2610b1c1d60b27b5d936fedf4909c83e19b658c7210a72d9db504c3d70b38138"
       },
       "state": "preparing",
       "target_digest": "9f52aaf22b3dafb06c98ccc965417354a8ae8040fd05d172a60727a240401c56"
