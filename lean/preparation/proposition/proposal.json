@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A numerical semigroup is an additive submonoid $S$ of $\\mathbb{N}_0$ with finite complement.",
+      "id": "numerical-semigroup",
+      "lean_fragment": "  ∀ (S : AddSubmonoid ℕ), ((S : Set ℕ)ᶜ).Finite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A normalized ideal is a set $I\\subseteq\\mathbb{N}_0$ with $0\\in I$ and $I+S=I$, where $A+B=\\{a+b\\mid a\\in A,\\ b\\in B\\}$ is Minkowski addition.",
+      "id": "normalized-ideal",
+      "lean_fragment": "def CasabellaIdealLengths.Normalized (S : AddSubmonoid ℕ) (I : Set ℕ) : Prop :=\n  0 ∈ I ∧ I + (S : Set ℕ) = I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Following Lemma 5.4, a normalized ideal $J$ is irreducible if $J\\ne S$ and there are no $A,B\\in\\mathcal{I}_0(S)\\setminus\\{S,J\\}$ with $A+B=J$.",
+      "id": "irreducible",
+      "lean_fragment": "def CasabellaIdealLengths.IsIrreducible (S : AddSubmonoid ℕ) (I : Set ℕ) : Prop :=\n  CasabellaIdealLengths.Normalized S I ∧ I ≠ (S : Set ℕ) ∧\n    ∀ J K : Set ℕ, CasabellaIdealLengths.Normalized S J → CasabellaIdealLengths.Normalized S K →\n      J ≠ (S : Set ℕ) → K ≠ (S : Set ℕ) → J ≠ I → K ≠ I → J + K ≠ I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A factorization is a finite sum of such ideals. Its length is the number of summands, with repetitions allowed. The empty sum is $S$.",
+      "id": "factorization-length",
+      "lean_fragment": "def CasabellaIdealLengths.lengths (S : AddSubmonoid ℕ) (I : Set ℕ) : Set ℕ :=\n  {n | ∃ factors : List (Set ℕ),\n    factors.length = n ∧ factors.foldr (· + ·) (S : Set ℕ) = I ∧\n      ∀ J ∈ factors, CasabellaIdealLengths.IsIrreducible S J}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every numerical semigroup $S$ and every normalized ideal $I\\in\\mathcal{I}_0(S)$, let $L_S(I)$ be the set of lengths of all factorizations of $I$ into irreducible normalized ideals. Is $L_S(I)$ always an interval of nonnegative integers? In other words, if $a,c\\in L_S(I)$ and $b\\in\\mathbb{N}_0$ satisfies $a\\le b\\le c$, must $b$ belong to $L_S(I)$?",
+      "id": "interval",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (S : AddSubmonoid ℕ), ((S : Set ℕ)ᶜ).Finite →\n    ∀ I : Set ℕ, CasabellaIdealLengths.Normalized S I →\n    ∀ a b c : ℕ, a ∈ CasabellaIdealLengths.lengths S I → c ∈ CasabellaIdealLengths.lengths S I → a ≤ b → b ≤ c → b ∈ CasabellaIdealLengths.lengths S I",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7242d5921fbd1f57075dcc2e235f1a3b7989d78d",
+  "reading": {
+    "en": {
+      "contribution": "The target states interval closure for every normalized ideal of every numerical semigroup. The fixed Trureturing refutation gives an ideal with exactly two attainable lengths, two and four, so that length three is absent.",
+      "credit": "Laura Casabella, Marco D’Anna, and Pedro A. García-Sánchez posed the question in the last sentence of Question 6.4. Trureturing supplied the formal refutation using a finite support instance due to Fan and Tringali.",
+      "motivation": "A normalized ideal can have several factorizations into irreducible normalized ideals. The authors ask whether every integer between two attainable numbers of summands is itself attainable.",
+      "statement": "For every numerical semigroup $S$ and every normalized ideal $I\\in\\mathcal{I}_0(S)$, let $L_S(I)$ be the set of lengths of all factorizations of $I$ into irreducible normalized ideals. Is $L_S(I)$ always an interval of nonnegative integers? In other words, if $a,c\\in L_S(I)$ and $b\\in\\mathbb{N}_0$ satisfies $a\\le b\\le c$, must $b$ belong to $L_S(I)$?",
+      "title": "Factorization lengths of normalized ideals (Casabella–D’Anna–García-Sánchez, Question 6.4)"
+    },
+    "zh": {
+      "contribution": "目标把区间性质写成对所有数值半群及其归一化理想的全称命题。Trureturing 固定版本给出一个反例，其分解长度只有二和四，因此长度三不可达。",
+      "credit": "Laura Casabella、Marco D’Anna 和 Pedro A. García-Sánchez 在第 6.4 题末句提出区间问题。Trureturing 使用 Fan 和 Tringali 的有限支撑实例给出了形式化否证。",
+      "motivation": "同一个归一化理想可能有多种不可约理想分解。原作者问，介于两个可达分解长度之间的每个整数是否也能成为分解长度。",
+      "statement": "对任意数值半群 $S$ 及任意归一化理想 $I\\in\\mathcal{I}_0(S)$，令 $L_S(I)$ 为 $I$ 分解成不可约归一化理想的所有可能长度组成的集合。$L_S(I)$ 总是非负整数中的一个区间吗？也就是说，若 $a,c\\in L_S(I)$，且 $b\\in\\mathbb{N}_0$ 满足 $a\\le b\\le c$，是否必有 $b\\in L_S(I)$？",
+      "title": "归一化理想的分解长度（Casabella–D’Anna–García-Sánchez 问题 6.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090240-A2C1-CasabellaDannaGarciaSanchezIdealLengthInterval",
+  "review_scope": {
+    "boundary_cases": "The empty list sums to the unit ideal and has length zero. Lists allow repeated summands. Equal endpoints are permitted by the weak inequalities.",
+    "correspondence": {
+      "conclusion": "Every nonnegative integer between two attained factorization lengths is attained as a length of a factorization of the same ideal.",
+      "correspondence": "Submonoid membership and the finite complement express the semigroup condition. A list of irreducibles witnesses length membership, and the two weak inequalities express the interval test.",
+      "definitions": "Sections Two and Three define numerical semigroups, Minkowski sum, and normalized ideals. Lemma 5.4 specifies irreducibility, and the text after Proposition 5.6 defines factorizations and their lengths.",
+      "hypotheses": "The additive submonoid of the nonnegative integers has finite complement. The input ideal contains zero and is stable under addition by the semigroup.",
+      "reviewer": "site-review-MLpjwvM-nejJKXOODon954PvOZ47fgxCVuSgxHCx5X4",
+      "scope": "The last sentence of Question 6.4 explicitly asks for interval closure. The two preceding questions ask about counting factorizations and the general description of possible lengths.",
+      "source_statement": "The last sentence of Question 6.4 on page nineteen asks whether the lengths of irreducible factorizations of a normalized ideal form an interval."
+    },
+    "dependencies": "The target uses Mathlib additive submonoids, finite set complements, natural numbers, lists, and pointwise set addition. The upstream refutation is cited as a separate solution.",
+    "domains": "The semigroup lies in the nonnegative integers. Ideals are subsets of that same domain, and all three length variables range over nonnegative integers.",
+    "nonvacuity": "Every semigroup supplies its unit ideal. The cited counterexample supplies a normalized ideal with two different attained lengths and a missing interior length.",
+    "preparer": "site-publication-7242d5921fbd1f57075dcc2e235f1a3b7989d78d",
+    "reviewer": "site-review-MLpjwvM-nejJKXOODon954PvOZ47fgxCVuSgxHCx5X4",
+    "source_sha256": "2610b1c1d60b27b5d936fedf4909c83e19b658c7210a72d9db504c3d70b38138",
+    "target_digest": "9f52aaf22b3dafb06c98ccc965417354a8ae8040fd05d172a60727a240401c56"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Casabella",
+      "Marco D’Anna",
+      "Pedro A. García-Sánchez"
+    ],
+    "locator": "§6, Question 6.4, final sentence, printed and PDF p. 19, “Is this set of lengths an interval?”",
+    "path": "README.md",
+    "prior_credit": "Casabella, D’Anna, and García-Sánchez posed the interval question in their paper. The fixed Trureturing refutation gives a normalized ideal whose only factorization lengths are two and four.",
+    "revision": "7242d5921fbd1f57075dcc2e235f1a3b7989d78d",
+    "sha256": "2610b1c1d60b27b5d936fedf4909c83e19b658c7210a72d9db504c3d70b38138"
+  },
+  "source_digest": "2610b1c1d60b27b5d936fedf4909c83e19b658c7210a72d9db504c3d70b38138",
+  "sources": {
+    "README.md": {
+      "sha256": "2610b1c1d60b27b5d936fedf4909c83e19b658c7210a72d9db504c3d70b38138"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\ndef CasabellaIdealLengths.Normalized (S : AddSubmonoid ℕ) (I : Set ℕ) : Prop :=\n  0 ∈ I ∧ I + (S : Set ℕ) = I\n\ndef CasabellaIdealLengths.IsIrreducible (S : AddSubmonoid ℕ) (I : Set ℕ) : Prop :=\n  CasabellaIdealLengths.Normalized S I ∧ I ≠ (S : Set ℕ) ∧\n    ∀ J K : Set ℕ, CasabellaIdealLengths.Normalized S J → CasabellaIdealLengths.Normalized S K →\n      J ≠ (S : Set ℕ) → K ≠ (S : Set ℕ) → J ≠ I → K ≠ I → J + K ≠ I\n\ndef CasabellaIdealLengths.lengths (S : AddSubmonoid ℕ) (I : Set ℕ) : Set ℕ :=\n  {n | ∃ factors : List (Set ℕ),\n    factors.length = n ∧ factors.foldr (· + ·) (S : Set ℕ) = I ∧\n      ∀ J ∈ factors, CasabellaIdealLengths.IsIrreducible S J}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (S : AddSubmonoid ℕ), ((S : Set ℕ)ᶜ).Finite →\n    ∀ I : Set ℕ, CasabellaIdealLengths.Normalized S I →\n    ∀ a b c : ℕ, a ∈ CasabellaIdealLengths.lengths S I → c ∈ CasabellaIdealLengths.lengths S I → a ≤ b → b ≤ c → b ∈ CasabellaIdealLengths.lengths S I\n",
+    "state": "preparing",
+    "target_digest": "9f52aaf22b3dafb06c98ccc965417354a8ae8040fd05d172a60727a240401c56"
+  },
+  "target_id": "proposition"
+}
